@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Berechtigungen - Reply Banking Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <meta name="theme-color" content="#6366f1">
+    <style>
+        /* Temporary: force permission lists hidden on dashboard */
+        .permission-group .permission-list { display: none !important; }
+    </style>
+</head>
+<body>
+    <div id="sidebar-container"></div>
+    <div class="main-content">
+        <div id="header-container"></div>
+        <section id="permissions" class="dashboard-section">
+            <h2>Berechtigungsverwaltung</h2>
+            <ul id="permissionsList">
+                <li data-id="1" class="permission-group" data-permissions='[{"label":"Kontostand einsehen","since":"Zugriff seit: 01.10.2025","icon":"fa-wallet"},{"label":"Investitionen einsehen","since":"Zugriff seit: 01.10.2025","icon":"fa-chart-line"},{"label":"Transaktionshistorie","since":"Zugriff seit: 01.10.2025","icon":"fa-history"}]'>
+                    <div class="group-header">
+                        <div class="company-container">
+                            <div class="company-logo">
+                                <img src="assets/drv-logo.png" alt="Deutsche Rentenversicherung" class="logo-image">
+                            </div>
+                            <div class="company-details">
+                                <span class="company">Deutsche Rentenversicherung</span>
+                                <span class="verified-badge" title="Verifizierte Institution">
+                                    <i class="fas fa-check-circle"></i>
+                                </span>
+                            </div>
+                        </div>
+                        <button class="info-btn sage-green" 
+                            data-tooltip="Informationen zur Institution und deren Berechtigungen"
+                            data-company="pension-fund"
+                            onclick="showCompanyInfo(this)">
+                            <i class="fas fa-info-circle"></i>
+                        </button>
+                    </div>
+                </li>
+                <li data-id="2" class="permission-group" data-permissions='[{"label":"Persönliche Daten einsehen","since":"Zugriff seit: 01.10.2025","icon":"fa-user-shield"},{"label":"Krankenversicherungsdaten","since":"Zugriff seit: 01.10.2025","icon":"fa-file-medical"},{"label":"Behandlungshistorie","since":"Zugriff seit: 01.10.2025","icon":"fa-notes-medical"}]'>
+                    <div class="group-header">
+                        <div class="company-container">
+                            <div class="company-logo tk-logo">
+                                <svg width="44" height="44" viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                    <rect width="44" height="44" rx="10" fill="#1aa17a" />
+                                    <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" font-family="Inter, Arial" font-size="16" fill="white">TK</text>
+                                </svg>
+                            </div>
+                            <div class="company-details">
+                                <span class="company">Techniker Krankenkasse</span>
+                                <span class="verified-badge" title="Verifizierte Institution">
+                                    <i class="fas fa-check-circle"></i>
+                                </span>
+                            </div>
+                        </div>
+                        <button class="info-btn sage-green" 
+                            data-tooltip="Informationen zur Institution und deren Berechtigungen"
+                            data-company="health-insurance"
+                            onclick="showCompanyInfo(this)">
+                            <i class="fas fa-info-circle"></i>
+                        </button>
+                    </div>
+                </li>
+                <li data-id="3" class="permission-group" data-permissions='[{"label":"Bonitätsscore einsehen","since":"Zugriff seit: 01.09.2025","icon":"fa-credit-score"},{"label":"Kredithistorie","since":"Zugriff seit: 01.09.2025","icon":"fa-history"}]'>
+                    <div class="group-header">
+                        <div class="company-container">
+                            <div class="company-logo schufa-logo">
+                                <svg width="44" height="44" viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                    <circle cx="22" cy="22" r="20" fill="#005ca9" />
+                                    <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" font-family="Inter, Arial" font-size="16" fill="white">S</text>
+                                </svg>
+                            </div>
+                            <div class="company-details">
+                                <span class="company">SCHUFA</span>
+                                <span class="verified-badge" title="Verifizierte Institution">
+                                    <i class="fas fa-check-circle"></i>
+                                </span>
+                            </div>
+                        </div>
+                        <button class="info-btn sage-green" 
+                            data-tooltip="Informationen zur Institution und deren Berechtigungen"
+                            data-company="schufa"
+                            onclick="showCompanyInfo(this)">
+                            <i class="fas fa-info-circle"></i>
+                        </button>
+                    </div>
+                </li>
+                <li data-id="4" class="permission-group" data-permissions='[{"label":"Überweisungshistorie","since":"Zugriff seit: 15.09.2025","icon":"fa-exchange-alt"},{"label":"Sparkonten einsehen","since":"Zugriff seit: 15.09.2025","icon":"fa-piggy-bank"},{"label":"Kreditkartendaten","since":"Zugriff seit: 15.09.2025","icon":"fa-credit-card"}]'>
+                    <div class="group-header">
+                        <div class="company-container">
+                            <div class="company-logo db-logo">
+                                <svg width="44" height="44" viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                    <rect width="44" height="44" rx="10" fill="#0018a8" />
+                                    <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" font-family="Inter, Arial" font-size="14" fill="white">DB</text>
+                                </svg>
+                            </div>
+                            <div class="company-details">
+                                <span class="company">Deutsche Bank</span>
+                                <span class="verified-badge" title="Verifizierte Institution">
+                                    <i class="fas fa-check-circle"></i>
+                                </span>
+                            </div>
+                        </div>
+                        <button class="info-btn sage-green" 
+                            data-tooltip="Informationen zur Institution und deren Berechtigungen"
+                            data-company="deutsche-bank"
+                            onclick="showCompanyInfo(this)">
+                            <i class="fas fa-info-circle"></i>
+                        </button>
+                    </div>
+                </li>
+                <li data-id="5" class="permission-group" data-permissions='[{"label":"Portfolio-Übersicht","since":"Zugriff seit: 01.10.2025","icon":"fa-chart-pie"},{"label":"Anlagepräferenzen","since":"Zugriff seit: 01.10.2025","icon":"fa-money-bill-trend-up"},{"label":"Steuerrelevante Daten","since":"Zugriff seit: 01.10.2025","icon":"fa-file-invoice-dollar"},{"label":"Handelsaktivitäten","since":"Zugriff seit: 01.10.2025","icon":"fa-handshake"}]'>
+                    <div class="group-header">
+                        <div class="company-container">
+                            <div class="company-logo blackrock-logo">
+                                <svg width="44" height="44" viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                    <rect width="44" height="44" rx="10" fill="#0b0b0b" />
+                                    <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" font-family="Inter, Arial" font-size="12" fill="white">BR</text>
+                                </svg>
+                            </div>
+                            <div class="company-details">
+                                <span class="company">BlackRock Investment Management</span>
+                                <span class="verified-badge" title="Verifizierte Institution">
+                                    <i class="fas fa-check-circle"></i>
+                                </span>
+                            </div>
+                        </div>
+                        <button class="info-btn sage-green" 
+                            data-tooltip="Informationen zur Institution und deren Berechtigungen"
+                            data-company="blackrock"
+                            onclick="showCompanyInfo(this)">
+                            <i class="fas fa-info-circle"></i>
+                        </button>
+                    </div>
+                </li>
+            </ul>
+            
+            <!-- Confirmation Dialog -->
+            <div id="confirmationDialog" class="dialog">
+                <div class="dialog-content">
+                    <h3>Aktion bestätigen</h3>
+                    <p id="dialogMessage">Möchten Sie diese Berechtigung wirklich widerrufen?</p>
+                    <div class="dialog-buttons">
+                        <button onclick="confirmAction(true)" class="btn-confirm">Ja</button>
+                        <button onclick="confirmAction(false)" class="btn-cancel">Nein</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Company Permissions Detail Page (tabs) -->
+        <section id="companyPermissions" class="dashboard-section" style="display:none;">
+            <div class="company-permissions-container">
+                <button class="back-btn" onclick="closeCompanyPermissionsPage()">← Zurück</button>
+                <h2 id="companyPermissionsTitle">Berechtigungen</h2>
+
+                <div id="permissionsTabs" class="permissions-tabs" role="tablist" aria-label="Berechtigungen">
+                    <!-- tabs injected here -->
+                </div>
+
+                <div id="permissionsTabpanels" class="permissions-tabpanels">
+                    <!-- tab panels injected here -->
+                </div>
+            </div>
+        </section>
+    </div>
+    
+    <!-- Company Info Dialog -->
+    <div id="companyInfoDialog" class="dialog">
+        <div class="dialog-content company-info">
+            <button class="close-btn" onclick="closeCompanyInfo()">×</button>
+            <div id="companyInfoContent">
+                <h3 id="companyInfoTitle">Unternehmens-Information</h3>
+                <div class="info-section">
+                    <h4>Datennutzungsrichtlinie</h4>
+                    <p id="dataUsagePolicy"></p>
+                </div>
+                <div class="info-section">
+                    <h4>Zugriffsinformationen</h4>
+                    <p id="accessDetails"></p>
+                </div>
+                <div class="info-section">
+                    <h4>Sicherheitsmaßnahmen</h4>
+                    <p id="securityMeasures"></p>
+                </div>
+                <div class="info-section">
+                    <h4>Kontaktinformationen</h4>
+                    <p id="contactInfo"></p>
+                </div>
+                <div class="info-section">
+                    <a href="#" id="moreInfoLink" class="more-info-link" target="_blank">
+                        <i class="fas fa-external-link-alt"></i>
+                        Hier klicken für detailliertere Informationen
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Permission Modal -->
+    <div id="permissionModal" class="dialog">
+        <div class="dialog-content permissions-modal">
+            <button class="close-btn" onclick="closePermissionModal()">×</button>
+            <h3 id="permissionModalTitle">Berechtigungen</h3>
+            <ul id="permissionModalList" class="modal-permission-list"></ul>
+        </div>
+    </div>
+    
+    <script src="js/components.js"></script>
+    <script src="app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            setTimeout(() => {
+                const pageTitle = document.getElementById('pageTitle');
+                if (pageTitle) pageTitle.textContent = 'Berechtigungen';
+            }, 100);
+        });
+    </script>
+</body>
+</html>

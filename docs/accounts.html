@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Konten - Reply Banking Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <meta name="theme-color" content="#6366f1">
+</head>
+<body>
+    <div id="sidebar-container"></div>
+    <div class="main-content">
+        <div id="header-container"></div>
+        <section id="accounts" class="dashboard-section">
+            <h2>Konten</h2>
+            <div class="accounts-overview">
+                <h3>Meine Konten</h3>
+                <div class="accounts-grid">
+                    <div class="account-card checking">
+                        <div class="account-icon"><i class="fas fa-wallet"></i></div>
+                        <div class="account-details">
+                            <div class="account-type">Girokonto</div>
+                            <div class="account-id">**** 4385</div>
+                            <div class="balance">5.200,00 €</div>
+                        </div>
+                        <div class="account-actions">
+                            <button class="action-btn" title="Überweisung"><i class="fas fa-exchange-alt"></i></button>
+                            <button class="action-btn" title="Kontoauszug"><i class="fas fa-file-invoice"></i></button>
+                        </div>
+                    </div>
+                    <div class="account-card savings">
+                        <div class="account-icon"><i class="fas fa-piggy-bank"></i></div>
+                        <div class="account-details">
+                            <div class="account-type">Sparkonto</div>
+                            <div class="account-id">**** 7829</div>
+                            <div class="balance">12.800,00 €</div>
+                        </div>
+                        <div class="account-actions">
+                            <button class="action-btn" title="Überweisung"><i class="fas fa-exchange-alt"></i></button>
+                            <button class="action-btn" title="Kontoauszug"><i class="fas fa-file-invoice"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+    <script src="js/components.js"></script>
+    <script src="app.js"></script>
+    <script>
+        // Set page title after header is loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            setTimeout(() => {
+                const pageTitle = document.getElementById('pageTitle');
+                if (pageTitle) pageTitle.textContent = 'Konten';
+            }, 100);
+        });
+    </script>
+</body>
+</html>

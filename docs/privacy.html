@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Datenschutz - Reply Banking Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <meta name="theme-color" content="#6366f1">
+</head>
+<body>
+    <div id="sidebar-container"></div>
+    <div class="main-content">
+        <div id="header-container"></div>
+        <section id="privacy" class="dashboard-section">
+            <h2>Datenschutz-Einstellungen</h2>
+            <label><input type="checkbox" checked> Kontostand ausblenden</label><br>
+            <label><input type="checkbox"> Zwei-Faktor-Authentifizierung aktivieren</label>
+        </section>
+    </div>
+    <script src="js/components.js"></script>
+    <script src="app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            setTimeout(() => {
+                const pageTitle = document.getElementById('pageTitle');
+                if (pageTitle) pageTitle.textContent = 'Datenschutz';
+            }, 100);
+        });
+    </script>
+</body>
+</html>

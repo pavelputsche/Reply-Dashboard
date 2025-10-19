@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nachrichten - Reply Banking Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <meta name="theme-color" content="#6366f1">
+</head>
+<body>
+    <div id="sidebar-container"></div>
+    <div class="main-content">
+        <div id="header-container"></div>
+        <section id="messages" class="dashboard-section">
+            <h2>Nachrichten</h2>
+            <div class="message">
+                <div class="message-content">
+                    <div class="company-container">
+                        <div class="company-logo">
+                            <svg viewBox="0 0 40 40">
+                                <circle cx="20" cy="20" r="20" fill="#f0f0f0"/>
+                                <circle cx="20" cy="20" r="18" fill="#0067b2"/>
+                                <text x="20" y="27" font-family="Arial" font-size="18" fill="white" text-anchor="middle" font-weight="bold">R</text>
+                            </svg>
+                        </div>
+                        <div class="company-details">
+                            <strong>Deutsche Rentenversicherung</strong>
+                            <span class="verified-badge" title="Verifizierte Institution">
+                                <i class="fas fa-check-circle"></i>
+                            </span>
+                        </div>
+                    </div>
+                    <p>möchte Zugriff auf Ihre Kontoinformationen.</p>
+                    <button class="info-btn sage-green" 
+                        data-tooltip="Die Deutsche Rentenversicherung benötigt Zugriff auf: &#10;• Kontostand &#10;• Monatliche Einzahlungen &#10;• Verwendungszweck der Rentenbeiträge"
+                        data-company="pension-fund"
+                        onclick="showCompanyInfo(this)">
+                        <i class="fas fa-info-circle"></i>
+                    </button>
+                </div>
+                <div class="message-actions">
+                    <button class="btn-confirm">Zugriff gewähren</button>
+                    <button class="btn-cancel">Ablehnen</button>
+                </div>
+            </div>
+        </section>
+    </div>
+    
+    <!-- Company Info Dialog -->
+    <div id="companyInfoDialog" class="dialog">
+        <div class="dialog-content company-info">
+            <button class="close-btn" onclick="closeCompanyInfo()">×</button>
+            <div id="companyInfoContent">
+                <h3 id="companyInfoTitle">Unternehmens-Information</h3>
+                <div class="info-section">
+                    <h4>Datennutzungsrichtlinie</h4>
+                    <p id="dataUsagePolicy"></p>
+                </div>
+                <div class="info-section">
+                    <h4>Zugriffsinformationen</h4>
+                    <p id="accessDetails"></p>
+                </div>
+                <div class="info-section">
+                    <h4>Sicherheitsmaßnahmen</h4>
+                    <p id="securityMeasures"></p>
+                </div>
+                <div class="info-section">
+                    <h4>Kontaktinformationen</h4>
+                    <p id="contactInfo"></p>
+                </div>
+                <div class="info-section">
+                    <a href="#" id="moreInfoLink" class="more-info-link" target="_blank">
+                        <i class="fas fa-external-link-alt"></i>
+                        Hier klicken für detailliertere Informationen
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="js/components.js"></script>
+    <script src="app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            setTimeout(() => {
+                const pageTitle = document.getElementById('pageTitle');
+                if (pageTitle) pageTitle.textContent = 'Nachrichten';
+            }, 100);
+        });
+    </script>
+</body>
+</html>
